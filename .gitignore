@@ -1,0 +1,5 @@
+build
+.git
+.vs
+out
+.cache
