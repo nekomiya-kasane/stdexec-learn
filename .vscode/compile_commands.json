@@ -1,0 +1,20 @@
+[
+{
+  "directory": "C:/Users/nekom/CascadeProjects/my-stdexec/build",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\Insiders\\VC\\Tools\\MSVC\\1450~1.357\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DASIO_NO_DEPRECATED -DASIO_STANDALONE -DSTDEXEC_ENABLE_WINDOWS_THREAD_POOL -DWIN32_LEAN_AND_MEAN -D_WIN32_WINNT=0x0A00 -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\src -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\example -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\thirdparty\\stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\thirdparty\\stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\_deps\\json-src\\include -external:IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\_deps\\asio-src\\asio\\include -external:W0 /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++latest -MDd -Zi /utf-8 /Zc:__cplusplus /Zc:preprocessor /FoCMakeFiles\\exec-tool.dir\\example\\main.cpp.obj /FdCMakeFiles\\exec-tool.dir\\ /FS -c C:\\Users\\nekom\\CascadeProjects\\my-stdexec\\example\\main.cpp",
+  "file": "C:/Users/nekom/CascadeProjects/my-stdexec/example/main.cpp",
+  "output": "C:/Users/nekom/CascadeProjects/my-stdexec/build/CMakeFiles/exec-tool.dir/example/main.cpp.obj"
+},
+{
+  "directory": "C:/Users/nekom/CascadeProjects/my-stdexec/build",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\Insiders\\VC\\Tools\\MSVC\\1450~1.357\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DASIO_NO_DEPRECATED -DASIO_STANDALONE -DSTDEXEC_ENABLE_WINDOWS_THREAD_POOL -DWIN32_LEAN_AND_MEAN -D_WIN32_WINNT=0x0A00 -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\src -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\example -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\thirdparty\\stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\thirdparty\\stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\_deps\\json-src\\include -external:IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\_deps\\asio-src\\asio\\include -external:W0 /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++latest -MDd -Zi /utf-8 /Zc:__cplusplus /Zc:preprocessor /FoCMakeFiles\\exec-tool.dir\\src\\diagnostic_informer.cpp.obj /FdCMakeFiles\\exec-tool.dir\\ /FS -c C:\\Users\\nekom\\CascadeProjects\\my-stdexec\\src\\diagnostic_informer.cpp",
+  "file": "C:/Users/nekom/CascadeProjects/my-stdexec/src/diagnostic_informer.cpp",
+  "output": "C:/Users/nekom/CascadeProjects/my-stdexec/build/CMakeFiles/exec-tool.dir/src/diagnostic_informer.cpp.obj"
+},
+{
+  "directory": "C:/Users/nekom/CascadeProjects/my-stdexec/build",
+  "command": "C:\\PROGRA~1\\MICROS~3\\18\\Insiders\\VC\\Tools\\MSVC\\1450~1.357\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP -DSTDEXEC_ENABLE_WINDOWS_THREAD_POOL -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\thirdparty\\stdexec\\include -IC:\\Users\\nekom\\CascadeProjects\\my-stdexec\\build\\thirdparty\\stdexec\\include /DWIN32 /D_WINDOWS /EHsc /Ob0 /Od /RTC1 -std:c++20 -MDd -Zi /utf-8 /Zc:__cplusplus /Zc:preprocessor /Fothirdparty\\stdexec\\CMakeFiles\\system_context.dir\\src\\system_context\\system_context.cpp.obj /Fdthirdparty\\stdexec\\CMakeFiles\\system_context.dir\\system_context.pdb /FS -c C:\\Users\\nekom\\CascadeProjects\\my-stdexec\\thirdparty\\stdexec\\src\\system_context\\system_context.cpp",
+  "file": "C:/Users/nekom/CascadeProjects/my-stdexec/thirdparty/stdexec/src/system_context/system_context.cpp",
+  "output": "C:/Users/nekom/CascadeProjects/my-stdexec/build/thirdparty/stdexec/CMakeFiles/system_context.dir/src/system_context/system_context.cpp.obj"
+}
+]

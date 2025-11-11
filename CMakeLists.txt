@@ -9,20 +9,22 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 include(FetchContent)
 
-FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
-FetchContent_MakeAvailable(json)
-
 set(STDEXEC_BUILD_EXAMPLES OFF CACHE INTERNAL "")
 set(STDEXEC_BUILD_TESTS OFF CACHE INTERNAL "")
 set(STDEXEC_ENABLE_ASIO ON CACHE INTERNAL "")
 set(STDEXEC_ASIO_IMPLEMENTATION "standalone" CACHE STRING "standalone")
 
-add_compile_options(/utf-8)
+if(MSVC)
+    add_compile_options(/utf-8 /Zc:__cplusplus)
+endif()
+add_compile_definitions(_CRT_SECURE_NO_WARNINGS)
+add_compile_definitions(ASIO_STANDALONE ASIO_HAS_CO_AWAIT)
 
+add_subdirectory(thirdparty/json)
 add_subdirectory(thirdparty/stdexec)
 
-add_executable(exec-tool)
-target_include_directories(exec-tool
+add_library(async_tools SHARED)
+target_include_directories(async_tools
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
@@ -30,10 +32,45 @@ target_include_directories(exec-tool
         src
         example
 )
-target_sources(exec-tool PRIVATE example/main.cpp src/diagnostic_informer.cpp)
-target_link_libraries(exec-tool PRIVATE 
+target_sources(async_tools PRIVATE 
+    src/diagnostic_informer.cpp
+)
+target_link_libraries(async_tools PRIVATE 
     STDEXEC::stdexec 
     STDEXEC::asioexec_asio
     nlohmann_json::nlohmann_json
     asio
+)
+target_compile_definitions(async_tools PRIVATE GIN_EXPORTS)
+
+# tools
+add_executable(echo_socket_server tools/echo_socket_server.cpp)
+target_include_directories(echo_socket_server
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+    PRIVATE
+        tools
+)
+target_link_libraries(echo_socket_server PRIVATE 
+    STDEXEC::stdexec 
+    STDEXEC::asioexec_asio
+    nlohmann_json::nlohmann_json
+    asio
+)
+
+add_executable(diagnostic_informer_client tools/diagnostic_informer_client.cpp)
+target_include_directories(diagnostic_informer_client
+    PUBLIC
+        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+        $<INSTALL_INTERFACE:include>
+    PRIVATE
+        tools
+)
+target_link_libraries(diagnostic_informer_client PRIVATE 
+    STDEXEC::stdexec 
+    STDEXEC::asioexec_asio
+    nlohmann_json::nlohmann_json
+    asio
+    async_tools
 )

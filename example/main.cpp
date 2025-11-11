@@ -13,14 +13,14 @@ int main(int argc, char *argv[]) {
     // Push some test messages from multiple threads
     std::thread producer1([&]() {
         for (int i = 0; i < 5; ++i) {
-            diagnostic_informer::instance().push_message("Producer 1 - Message " + std::to_string(i));
+            diagnostic_informer::instance().commit("Producer 1 - Message " + std::to_string(i));
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
         }
     });
 
     std::thread producer2([&]() {
         for (int i = 0; i < 5; ++i) {
-            diagnostic_informer::instance().push_message("Producer 2 - Message " + std::to_string(i));
+            diagnostic_informer::instance().commit("Producer 2 - Message " + std::to_string(i));
             std::this_thread::sleep_for(std::chrono::milliseconds(150));
         }
     });

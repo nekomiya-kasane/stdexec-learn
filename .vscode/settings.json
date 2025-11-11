@@ -8,5 +8,5 @@
     "--completion-style=detailed",
     "--function-arg-placeholders=false"
   ],
-  "clangd.path": "clangd"
+  "clangd.path": "C:\\Program Files\\LLVM\\bin\\clangd.exe"
 }

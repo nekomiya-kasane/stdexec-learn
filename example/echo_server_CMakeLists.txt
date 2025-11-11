@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.20)
+project(echo_server CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Find ASIO (standalone, header-only)
+find_package(asio CONFIG REQUIRED)
+
+add_executable(echo_server echo_server.cpp)
+
+target_link_libraries(echo_server PRIVATE asio::asio)
+
+# Enable coroutines support
+if(MSVC)
+    target_compile_options(echo_server PRIVATE /await:strict)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(echo_server PRIVATE -fcoroutines)
+endif()
+
+# Platform-specific settings
+if(WIN32)
+    target_compile_definitions(echo_server PRIVATE _WIN32_WINNT=0x0A00)
+endif()
